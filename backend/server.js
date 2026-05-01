@@ -1,12 +1,17 @@
 import express from 'express'
-
+import cors from 'cors'
 const app = express()
-
+app.use(cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}))
 app.get('/api', (req, res) => {
     res.json({ message: 'Hello from the backend!' })
 })
 
 app.get('/api/data', (req, res) => {
+    console.log('Received request for /api/data')
     const data = {
         id: 1,
         name: 'Sample Data',

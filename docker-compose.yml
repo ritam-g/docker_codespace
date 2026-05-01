@@ -2,12 +2,15 @@ services:
   backend:
     build: ./backend
     ports:
-      - "8080:3000"
+      - "3000:3000"
     volumes:
       - ./backend:/app
-      - backend_node_modules:/app/node_modules
     command: npx nodemon -L server.js
 
-
-volumes:
-  backend_node_modules:
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    command: npm run dev -- --host
